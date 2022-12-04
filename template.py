@@ -29,9 +29,9 @@ DEBUGGING = False
 DEBUGGING = True
 
 
-def debug(s):
+def debug(*args):
     if DEBUGGING:
-        print(s)
+        print(*args)
     else:
         pass
 
