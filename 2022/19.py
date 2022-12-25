@@ -37,7 +37,7 @@ class Solution(BaseSolution):
     def solve1(self):
         answer = sum(
             [
-                blueprint.quality
+                mining_operation.get_quality(blueprint)
                 for blueprint in self.mining_operation.blueprints
             ]
         )
@@ -94,14 +94,6 @@ class MiningOperation:
         obsidian_robot_cost: 'MiningOperation.Cost'
         geode_robot_cost: 'MiningOperation.Cost'
 
-        @cached_property
-        def max_geodes_opened(self):
-            return 0
-
-        @property
-        def quality(self):
-            return self.num * self.max_geodes_opened
-
     def __init__(self, data):
         Blueprint = self.__class__.Blueprint
         Cost = self.__class__.Cost
@@ -119,6 +111,12 @@ class MiningOperation:
             )
             for i, raw_blueprint in enumerate(data, 1)
         ]
+
+    def get_quality(self, blueprint):
+        return blueprint.num * self.max_geodes_opened(blueprint)
+
+    def max_geodes_opened(self, blueprint):
+        return 1
 
 
 if __name__ == '__main__':
